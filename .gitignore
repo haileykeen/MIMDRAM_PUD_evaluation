@@ -21,3 +21,7 @@ hotspot_native
 hotspot_ref
 gem5/
 gem5_bank/
+
+# keep the saved text outputs of the tests
+!results/
+!results/**

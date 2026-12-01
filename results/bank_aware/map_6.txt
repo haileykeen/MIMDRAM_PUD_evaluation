@@ -1,0 +1,8 @@
+reader: K=256 bank_row=0 nodes=32768 (2048 KB) BATCH=32  measuring from cycle 9527036  S=60000000 E=100000000 T_END=120000000
+pudco: mode=0 bank_row=6 N=16 GAP=40000  started at cycle 60000055
+panic: Scheduled power event at 47306793819 to state 3, with scheduled event at 47307113840 to 0
+--- DRAM controller, per phase (block 1 = idle, 2 = active, 3 = after)
+block 1  system.mem_ctrls.readBursts        245899
+block 1  system.mem_ctrls.avgQLat           32107.01
+block 1  system.mem_ctrls.avgMemAccLat      49600.01
+block 1  system.mem_ctrls.avgRdQLen         1.00

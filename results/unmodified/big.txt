@@ -1,0 +1,15 @@
+nohup: ignoring input
+== regression: PUD n=64 iters=10 (expect checksum 1913804641)
+n=64 iters=10 checksum=1913804641 mean=332.445592 K  (R=1 rows/plane)
+== n=512 CPU
+n=512 iters=2 checksum=3840472766 mean=332.467097 K
+CPU n=512  ns per cell-iteration = 11.584
+== n=512 PUD
+n=512 iters=2 checksum=3840472766 mean=332.467097 K  (R=4 rows/plane)
+PUD n=512  phase A 7639.6 us/iter, phase B 1364.2 us/iter, total 34.35 ns/cell-iter
+== n=1024 CPU
+n=1024 iters=2 checksum=180939686 mean=332.492352 K
+CPU n=1024  ns per cell-iteration = 11.464
+== n=1024 PUD
+n=1024 iters=2 checksum=180939686 mean=332.492352 K  (R=16 rows/plane)
+PUD n=1024  phase A 27885.5 us/iter, phase B 5407.1 us/iter, total 31.75 ns/cell-iter

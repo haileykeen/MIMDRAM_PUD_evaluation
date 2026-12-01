@@ -1,0 +1,17 @@
+nohup: ignoring input
+alone mode 0: pudco: mode=0 bank_row=0 N=16 GAP=0  started at cycle 6000054
+alone mode 0: pudco: FIXED WORK 200 bursts x 16 ops: issue finished at cycle 8220132, result visible at cycle 8324992, completion time 2324938 cycles (from start 6000054)
+alone mode 0: pudco: finished at cycle 8220132, 200 bursts, mean burst 11009 cycles (688 per op)
+alone mode 0: pudco: row-op result check: OK (0 bad words)
+with reader mode 0: reader: K=32 bank_row=0 nodes=4096 (256 KB) BATCH=32  measuring from cycle 1388937  S=6000000 E=60000000 T_END=70000000
+with reader mode 0: pudco: mode=0 bank_row=0 N=16 GAP=0  started at cycle 6000056
+with reader mode 0: pudco: FIXED WORK 200 bursts x 16 ops: issue finished at cycle 8219604, result visible at cycle 8324508, completion time 2324452 cycles (from start 6000056)
+with reader mode 0: pudco: finished at cycle 8219604, 200 bursts, mean burst 10995 cycles (687 per op)
+with reader mode 0: pudco: row-op result check: OK (0 bad words)
+alone mode 1: pudco: mode=1 bank_row=0 N=16 GAP=0  started at cycle 45691408
+alone mode 1: pudco: FIXED WORK 200 bursts x 16 ops: issue finished at cycle 135995374, result visible at cycle 135995593, completion time 90304185 cycles (from start 45691408)
+alone mode 1: pudco: finished at cycle 135995374, 200 bursts, mean burst 451420 cycles (28214 per op)
+with reader mode 1: reader: K=32 bank_row=0 nodes=4096 (256 KB) BATCH=32  measuring from cycle 1403853  S=6000000 E=60000000 T_END=70000000
+with reader mode 1: pudco: mode=1 bank_row=0 N=16 GAP=0  started at cycle 55494718
+with reader mode 1: pudco: FIXED WORK 200 bursts x 16 ops: issue finished at cycle 146165243, result visible at cycle 146165485, completion time 90670767 cycles (from start 55494718)
+with reader mode 1: pudco: finished at cycle 146165243, 200 bursts, mean burst 453243 cycles (28328 per op)

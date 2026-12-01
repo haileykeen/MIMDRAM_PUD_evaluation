@@ -1,0 +1,25 @@
+reader: K=256 bank_row=0 nodes=32768 (2048 KB) BATCH=32  measuring from cycle 9527036  S=60000000 E=100000000 T_END=120000000
+pudco: mode=0 bank_row=24 N=16 GAP=40000  started at cycle 60000055
+pudco: finished at cycle 100031195, 997 bursts, mean burst 112 cycles (7 per op)
+pudco: row-op result check: OK (0 bad words)
+phase    samples   mean_cyc  p50  p99  p99.9      max   | mean_ns   p99_ns     max_ns   (cycles per load; ns at 2.0 GHz)
+idle        7679      179.5  173  194    196       216   |    89.7     97.0      108.0
+active      4432      247.0  189  538    543       569   |   123.5    269.0      284.5
+after       3040      179.8  173  194    209       227   |    89.9     97.0      113.5
+--- DRAM controller, per phase (block 1 = idle, 2 = active, 3 = after)
+block 1  system.mem_ctrls.readBursts        245899
+block 1  system.mem_ctrls.avgQLat           32106.69
+block 1  system.mem_ctrls.avgMemAccLat      49599.69
+block 1  system.mem_ctrls.avgRdQLen         1.00
+block 2  system.mem_ctrls.readBursts        141866
+block 2  system.mem_ctrls.avgQLat           70315.16
+block 2  system.mem_ctrls.avgMemAccLat      87808.16
+block 2  system.mem_ctrls.avgRdQLen         1.00
+block 3  system.mem_ctrls.readBursts        97942
+block 3  system.mem_ctrls.avgQLat           32257.02
+block 3  system.mem_ctrls.avgMemAccLat      49750.02
+block 3  system.mem_ctrls.avgRdQLen         1.01
+block 4  system.mem_ctrls.readBursts        98293
+block 4  system.mem_ctrls.avgQLat           32164.13
+block 4  system.mem_ctrls.avgMemAccLat      49657.13
+block 4  system.mem_ctrls.avgRdQLen         1.01

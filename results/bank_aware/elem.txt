@@ -1,0 +1,25 @@
+nohup: ignoring input
+elem: R=1 W=32 N=65536  (stats blocks: 1=PUD add, 2=CPU cold, 3=CPU warm)
+checksums: cpu 140607193688216 pud 3288170779 sink 2314885530818445312
+R= 1 W=32 N=   65536 | PUD       43.4 us | CPU cold      429.7 us | CPU warm       88.1 us | PUD speedup vs cold    9.9x, vs warm    2.0x
+elem: R=2 W=32 N=131072  (stats blocks: 1=PUD add, 2=CPU cold, 3=CPU warm)
+checksums: cpu 281668173393090 pud 2037701846 sink 2314885530818445312
+R= 2 W=32 N=  131072 | PUD       77.6 us | CPU cold      859.5 us | CPU warm      176.2 us | PUD speedup vs cold   11.1x, vs warm    2.3x
+elem: R=4 W=32 N=262144  (stats blocks: 1=PUD add, 2=CPU cold, 3=CPU warm)
+checksums: cpu 562342671732674 pud 3795895082 sink 2314885530818445312
+R= 4 W=32 N=  262144 | PUD      152.0 us | CPU cold     1760.5 us | CPU warm     1798.4 us | PUD speedup vs cold   11.6x, vs warm   11.8x
+elem: R=8 W=32 N=524288  (stats blocks: 1=PUD add, 2=CPU cold, 3=CPU warm)
+checksums: cpu 1125921598778419 pud 2093823190 sink 2314885530818445312
+R= 8 W=32 N=  524288 | PUD      300.0 us | CPU cold     3561.4 us | CPU warm     3602.0 us | PUD speedup vs cold   11.9x, vs warm   12.0x
+elem: R=16 W=32 N=1048576  (stats blocks: 1=PUD add, 2=CPU cold, 3=CPU warm)
+checksums: cpu 2248572053894219 pud 132614863 sink 2314885530818445312
+R=16 W=32 N= 1048576 | PUD      601.1 us | CPU cold     7179.4 us | CPU warm     7205.0 us | PUD speedup vs cold   11.9x, vs warm   12.0x
+elem: R=32 W=32 N=2097152  (stats blocks: 1=PUD add, 2=CPU cold, 3=CPU warm)
+checksums: cpu 4501570580117982 pud 2421744236 sink 2314885530818445312
+R=32 W=32 N= 2097152 | PUD     1174.0 us | CPU cold    14390.1 us | CPU warm    14447.9 us | PUD speedup vs cold   12.3x, vs warm   12.3x
+elem: R=32 W=8 N=2097152  (stats blocks: 1=PUD add, 2=CPU cold, 3=CPU warm)
+checksums: cpu 1125876296613427 pud 3487783706 sink 2314885530818445312
+R=32 W= 8 N= 2097152 | PUD      266.7 us | CPU cold     3553.9 us | CPU warm     3591.1 us | PUD speedup vs cold   13.3x, vs warm   13.5x
+elem: R=32 W=16 N=2097152  (stats blocks: 1=PUD add, 2=CPU cold, 3=CPU warm)
+checksums: cpu 2248580664013899 pud 933929830 sink 2314885530818445312
+R=32 W=16 N= 2097152 | PUD      568.7 us | CPU cold     7144.7 us | CPU warm     7195.8 us | PUD speedup vs cold   12.6x, vs warm   12.7x

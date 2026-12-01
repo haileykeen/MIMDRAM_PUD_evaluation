@@ -1,0 +1,34 @@
+nohup: ignoring input
+index | status | active mean (cycles) | active samples | p99
+0 | (from earlier runs, see report)
+1 | (from earlier runs, see report)
+2 | ok | 247.2 | 4433 | 536
+3 | ok | 246.6 | 4432 | 538
+4 | (from earlier runs, see report)
+5 | ok | 181.8 | 6014 | 261
+6 | PANIC
+7 | PANIC
+8 | (from earlier runs, see report)
+9 | PANIC
+10 | ok | 181.7 | 6017 | 269
+11 | ok | 181.7 | 6017 | 269
+12 | (from earlier runs, see report)
+13 | ok | 181.7 | 6017 | 269
+14 | ok | 181.8 | 6017 | 279
+15 | ok | 181.7 | 6017 | 269
+16 | (from earlier runs, see report)
+17 | (from earlier runs, see report)
+18 | ok | 181.8 | 6017 | 279
+19 | ok | 181.8 | 6017 | 279
+20 | ok | 246.2 | 4432 | 536
+21 | ok | 246.7 | 4432 | 536
+22 | ok | 246.7 | 4432 | 536
+23 | ok | 246.6 | 4432 | 535
+24 | (from earlier runs, see report)
+25 | ok | 246.7 | 4432 | 536
+26 | ok | 246.7 | 4432 | 536
+27 | ok | 246.6 | 4432 | 535
+28 | ok | 246.3 | 4432 | 535
+29 | ok | 246.9 | 4432 | 535
+30 | ok | 246.6 | 4432 | 536
+31 | ok | 247.0 | 4411 | 540

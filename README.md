@@ -50,46 +50,12 @@ Do **not** commit the MIMDRAM/gem5 tree itself, build directories, binaries, or 
 | `scripts/gem5/run_t3.sh` | launches reader + co-runner on two cores, prints per-phase results | 4, 5 |
 | `scripts/gem5/run_elem.sh` | elementwise add runs on gem5 (sweep of 8, or one `R W [x]` config) | 3.5 |
 | `scripts/gem5/run_big.sh` | regression check plus 512x512 and 1024x1024 CPU and PUD runs | 3.3, 3.4 |
+| `results/unmodified/`, `results/bank_aware/`, `results/native/` | saved `.txt` outputs of the test runs (unmodified simulator, bank-aware build, native baselines) | all |
 | `scripts/gem5/run_t2fin.sh` | fixed-work job alone and with the reader, PUD and CPU | 5.5 |
 | `patches/bank_aware.patch` | ~20-line bank-aware controller patch (`dram_ctrl.cc/.hh`) | 4.4, 4.5 |
 | `patches/build_bank.sh` | copies gem5 to `gem5_bank`, applies the patch, builds | 4.4 |
 | `scripts/gem5_bank/run_bank.sh`, `run_bank2.sh`, `run_bank3.sh` | bank-aware regression and placement runs | 4.4, 4.5 |
 
-Also worth adding to `docs/` if you want them (reference papers, not our work): the MIMDRAM paper
-(arXiv 2402.19080), the SIMDRAM paper, and "A gem5-based Simulation Framework for Computing-in-DRAM".
-Check the licenses/redistribution terms first; linking to them is safer.
-
-Suggested `.gitignore`:
-
-```gitignore
-*.exe
-out_*/
-stats.txt
-*.txt.log
-nohup.out
-sweep.txt
-detailed.txt
-bank_runs*.txt
-elem.txt
-native.txt
-big.txt
-map_*.txt
-par_*.txt
-build_scons.txt
-pud_host
-sb_old
-sb_new
-native_elem
-hotspot_native
-hotspot_ref
-gem5/
-gem5_bank/
-```
-
-(Drop the output `.txt` entries from `.gitignore` if you would rather commit the raw logs under a
-`results/` folder; the report already contains the important ones.)
-
----
 
 ## 2. Environment and how we got the simulator running
 
