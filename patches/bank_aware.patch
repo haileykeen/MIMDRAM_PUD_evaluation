@@ -1,0 +1,89 @@
+diff --git a/gem5/src/mem/dram_ctrl.cc b/gem5/src/mem/dram_ctrl.cc
+index 2ca9050..f91093d 100644
+--- a/gem5/src/mem/dram_ctrl.cc
++++ b/gem5/src/mem/dram_ctrl.cc
+@@ -43,7 +43,10 @@
+  *          Omar Naji
+  */
+ 
++#include <cstdlib>
++
+ #include "base/bitfield.hh"
++#include "base/misc.hh"
+ #include "base/trace.hh"
+ #include "debug/DRAM.hh"
+ #include "debug/DRAMPower.hh"
+@@ -61,6 +64,8 @@ DRAMCtrl::DRAMCtrl(const DRAMCtrlParams* p) :
+     retryRdReq(false), retryWrReq(false),
+     busState(READ),
+     pendingRowOps(0),
++    bankAwareRowOps(getenv("MIMDRAM_BANK_AWARE") != nullptr &&
++                    getenv("MIMDRAM_BANK_AWARE")[0] == '1'),
+     nextReqEvent(this), respondEvent(this),
+     deviceSize(p->device_size),
+     deviceBusWidth(p->device_bus_width), burstLength(p->burst_length),
+@@ -92,6 +97,9 @@ DRAMCtrl::DRAMCtrl(const DRAMCtrlParams* p) :
+     busBusyUntil(0), prevArrival(0),
+     nextReqTime(0), activeRank(0), timeStampOffset(0)
+ {
++    if (bankAwareRowOps)
++        inform("%s: bank-aware row ops ENABLED (MIMDRAM_BANK_AWARE=1)", name());
++
+     // sanity check the ranks since we rely on bit slicing for the
+     // address decoding
+     fatal_if(!isPowerOf2(ranksPerChannel), "DRAM rank count of %d is not "
+@@ -1208,9 +1216,16 @@ DRAMCtrl::doDRAMAccess(DRAMPacket* dram_pkt)
+ 
+         // Update times, similar to code below
+         dram_pkt->readyTime = cmd_at + tCL;
+-        activeRank = dram_pkt->rank;
+-        busBusyUntil = dram_pkt->readyTime;
+-        nextReqTime = busBusyUntil - (tRP + tRCD + tCL); // TODO not sure what this is about
++        if (!bankAwareRowOps) {
++            activeRank = dram_pkt->rank;
++            busBusyUntil = dram_pkt->readyTime;
++            nextReqTime = busBusyUntil - (tRP + tRCD + tCL); // TODO not sure what this is about
++        }
++        // bank-aware mode: a row op does not use the data bus, so it neither
++        // moves busBusyUntil nor nextReqTime; its cost is the bank state
++        // (actAllowedAt/preAllowedAt/colAllowedAt) set by aapBank/apBank above,
++        // which delays only later accesses to the same bank (and the rank-wide
++        // tRRD/tXAW limits).
+         pendingRowOps--;
+ 
+         return;
+@@ -1533,7 +1548,8 @@ DRAMCtrl::processNextReqEvent()
+             respQueue.push_back(dram_pkt);
+ 
+             // we have so many writes that we have to transition
+-            if (writeQueue.size() > writeHighThreshold || pendingRowOps > 0) {
++            if (writeQueue.size() > writeHighThreshold ||
++                (pendingRowOps > 0 && !bankAwareRowOps)) {
+                 switch_to_writes = true;
+             }
+         }
+@@ -1584,7 +1600,7 @@ DRAMCtrl::processNextReqEvent()
+         // threshold (using the minWritesPerSwitch as the hysteresis) and
+         // are not draining, or we have reads waiting and have done enough
+         // writes, then switch to reads.
+-        if (pendingRowOps == 0 && (writeQueue.empty() ||
++        if ((pendingRowOps == 0 || bankAwareRowOps) && (writeQueue.empty() ||
+             (writeQueue.size() + minWritesPerSwitch < writeLowThreshold &&
+              drainState() != DrainState::Draining) ||
+             (!readQueue.empty() && writesThisTime >= minWritesPerSwitch))) {
+diff --git a/gem5/src/mem/dram_ctrl.hh b/gem5/src/mem/dram_ctrl.hh
+index 1cba8eb..3652ace 100644
+--- a/gem5/src/mem/dram_ctrl.hh
++++ b/gem5/src/mem/dram_ctrl.hh
+@@ -148,6 +148,11 @@ class DRAMCtrl : public AbstractMemory
+ 
+     int pendingRowOps;
+ 
++    /** Experimental (Test 3): when true, row ops occupy only their own bank and
++     *  do not hold the data bus or force write mode. Enabled by env var
++     *  MIMDRAM_BANK_AWARE=1; default (unset) leaves the original behaviour. */
++    bool bankAwareRowOps;
++
+     /**
+      * A basic class to track the bank state, i.e. what row is
+      * currently open (if any), when is the bank free to accept a new
