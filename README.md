@@ -27,40 +27,33 @@ The layout mirrors where each file lives on the ECE server (`~/MIMDRAM/...`).
 Do **not** commit the MIMDRAM/gem5 tree itself, build directories, binaries, or simulator output
 (see `.gitignore`); clone the upstream repo instead (Section 2).
 
-"In zip" means I put the file in the starter zip; "Copy from server" means it only exists on your
-account and you need to copy it in.
-
-| Repo path | What it is | Used in report | Status |
-|---|---|---|---|
-| `README.md` | this file | | in zip |
-| `.gitignore` | ignores `*.exe`, `out_*/`, `stats.txt`, logs | | in zip |
-| `docs/MIMDRAM-style_PUD_Evaluation_Project_Report.pdf` | full report with commands and outputs | all | in zip |
-| `report/main.typ`, `report/ref.bib`, `report/f1.png`, `f2.png`, `f3.png` | 5-page IEEE-style paper (Typst) | | in zip |
-| `microworkloads/rowop2.S` | assembly wrapper for the XOR row op (opcode 0x5f); `rowop.S` lacks it | all PUD programs | In zip (recreated from your earlier Claude chat; same encoding as `rowop.S`) |
-| `microworkloads/pud.h` | bit-plane arithmetic library on AND/OR/XOR/NOT; single-arena row allocator (includes the upstream repo's `mimdram.h`, which defines `ALIGNMENT`) | 3.1 to 3.5, 4, 5 | in zip |
-| `microworkloads/pud_test.c` | correctness tests at 16 and 32 bits; one PUD add vs one CPU add | 3.1 | in zip |
-| `microworkloads/pud_bank_test.c` | times one 32-bit add at 1 to 32 rows per bit-plane | 3.2, 4 | in zip |
-| `microworkloads/hotspot_ref.c` | native precision study (float32 vs double vs fixed point) | 3.9 | in zip |
-| `microworkloads/hotspot_cpu.c` | fixed-point HotSpot CPU baseline | 3.3 | in zip |
-| `microworkloads/hotspot_pud.c` | HotSpot on PUD, with Phase A / Phase B stats regions | 3.4 | in zip |
-| `microworkloads/elem.c` | elementwise add, PUD vs CPU, with end-to-end block | 3.5 | in zip |
-| `microworkloads/native_elem.c`, `hotspot_native.c` | native plain-loop and AVX2 baselines | 3.6 | in zip |
-| `microworkloads/run_native.sh` | builds and runs the native baselines (pinned core) | 3.6 | in zip |
-| `microworkloads/reader.c` | timed pointer-chase reader (`-DBATCH=32` gives `reader32`) | 4, 5 | in zip |
-| `microworkloads/pudco.c` | co-runner issuing bursts of PUD or CPU row XORs | 4, 5 | in zip |
-| `microworkloads/pudco_fin.c` | `pudco.c` plus fixed-work mode (times a fixed job to completion) | 5 | in zip |
-| `microworkloads/compile.sh` | build-everything script (final version is printed in Section 2) | setup | In zip (recreated from the README: the historical first-run loop, not the server original) |
-| `scripts/gem5/run_t3.sh` | launches reader + co-runner on two cores, prints per-phase results | 4, 5 | In zip |
-| `scripts/gem5/run_elem.sh` | elementwise add runs on gem5 (sweep of 8, or one `R W [x]` config) | 3.5 | In zip |
-| `scripts/gem5/run_big.sh` | regression check plus 512x512 and 1024x1024 CPU and PUD runs | 3.3, 3.4 | In zip (recreated from an earlier chat; original may differ slightly) |
-| `scripts/gem5/run_t2fin.sh` | fixed-work job alone and with the reader, PUD and CPU | 5.5 | in zip |
-| `patches/bank_aware.patch` | ~20-line bank-aware controller patch (`dram_ctrl.cc/.hh`) | 4.4, 4.5 | in zip |
-| `patches/build_bank.sh` | copies gem5 to `gem5_bank`, applies the patch, builds | 4.4 | in zip |
-| `scripts/gem5_bank/run_bank.sh`, `run_bank2.sh`, `run_bank3.sh` | bank-aware regression and placement runs | 4.4, 4.5 | in zip |
-
-Files that are **not** in the zip because I never saw their contents (only the report's description of
-them): everything marked "Copy from server" above. If any of those files live in a different directory
-on your account, copy them from there; the table gives the directory the report names.
+| Repo path | What it is | Used in report |
+|---|---|---|
+| `README.md` | this file | |
+| `.gitignore` | ignores `*.exe`, `out_*/`, `stats.txt`, logs | |
+| `docs/MIMDRAM-style_PUD_Evaluation_Project_Report.pdf` | full report with commands and outputs | all |
+| `report/main.typ`, `report/ref.bib`, `report/f1.png`, `f2.png`, `f3.png` | 5-page IEEE-style paper (Typst) | |
+| `microworkloads/rowop2.S` | assembly wrapper for the XOR row op (opcode 0x5f); `rowop.S` lacks it | all PUD programs |
+| `microworkloads/pud.h` | bit-plane arithmetic library on AND/OR/XOR/NOT; single-arena row allocator (includes the upstream repo's `mimdram.h`, which defines `ALIGNMENT`) | 3.1 to 3.5, 4, 5 |
+| `microworkloads/pud_test.c` | correctness tests at 16 and 32 bits; one PUD add vs one CPU add | 3.1 |
+| `microworkloads/pud_bank_test.c` | times one 32-bit add at 1 to 32 rows per bit-plane | 3.2, 4 |
+| `microworkloads/hotspot_ref.c` | native precision study (float32 vs double vs fixed point) | 3.9 |
+| `microworkloads/hotspot_cpu.c` | fixed-point HotSpot CPU baseline | 3.3 |
+| `microworkloads/hotspot_pud.c` | HotSpot on PUD, with Phase A / Phase B stats regions | 3.4 |
+| `microworkloads/elem.c` | elementwise add, PUD vs CPU, with end-to-end block | 3.5 |
+| `microworkloads/native_elem.c`, `hotspot_native.c` | native plain-loop and AVX2 baselines | 3.6 |
+| `microworkloads/run_native.sh` | builds and runs the native baselines (pinned core) | 3.6 |
+| `microworkloads/reader.c` | timed pointer-chase reader (`-DBATCH=32` gives `reader32`) | 4, 5 |
+| `microworkloads/pudco.c` | co-runner issuing bursts of PUD or CPU row XORs | 4, 5 |
+| `microworkloads/pudco_fin.c` | `pudco.c` plus fixed-work mode (times a fixed job to completion) | 5 |
+| `microworkloads/compile.sh` | build-everything script (final version is printed in Section 2) | setup |
+| `scripts/gem5/run_t3.sh` | launches reader + co-runner on two cores, prints per-phase results | 4, 5 |
+| `scripts/gem5/run_elem.sh` | elementwise add runs on gem5 (sweep of 8, or one `R W [x]` config) | 3.5 |
+| `scripts/gem5/run_big.sh` | regression check plus 512x512 and 1024x1024 CPU and PUD runs | 3.3, 3.4 |
+| `scripts/gem5/run_t2fin.sh` | fixed-work job alone and with the reader, PUD and CPU | 5.5 |
+| `patches/bank_aware.patch` | ~20-line bank-aware controller patch (`dram_ctrl.cc/.hh`) | 4.4, 4.5 |
+| `patches/build_bank.sh` | copies gem5 to `gem5_bank`, applies the patch, builds | 4.4 |
+| `scripts/gem5_bank/run_bank.sh`, `run_bank2.sh`, `run_bank3.sh` | bank-aware regression and placement runs | 4.4, 4.5 |
 
 Also worth adding to `docs/` if you want them (reference papers, not our work): the MIMDRAM paper
 (arXiv 2402.19080), the SIMDRAM paper, and "A gem5-based Simulation Framework for Computing-in-DRAM".
@@ -294,16 +287,8 @@ x86_64-conda-linux-gnu-gcc -static -fno-pie -no-pie -Wl,--no-relax -std=c99 -O2 
   -I ../gem5/util/m5 m5op_x86.S rowop.S rowop2.S reader.c -o reader32.exe
 ```
 
-Note on grid size: the `hotspot_cpu.c` in this repo has `MAXN 256` (the program returns immediately for larger grids).
-The report's gem5 CPU runs at 512x512 and 1024x1024 were made after raising it on the server with:
-
-```bash
-cd ~/MIMDRAM/microworkloads
-sed -i 's/#define MAXN 256/#define MAXN 1024/' hotspot_cpu.c
-# then rebuild hotspot_cpu.exe with the -O3 -msse2 line above and run run_big.sh (Section 3.3)
-```
-
-(`hotspot_native.c` is the same program with `MAXN 1024` already set.)
+Note on grid size: `hotspot_cpu.c` is built with `MAXN 1024`, so the same source serves the 64x64 to 1024x1024 runs
+(its header comment still says 256; that is stale). `hotspot_native.c` is the same program with wall-clock timing.
 
 All gem5 commands below run from `~/MIMDRAM/gem5` in `mimdram-env`:
 
