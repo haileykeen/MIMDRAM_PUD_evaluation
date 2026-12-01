@@ -32,7 +32,6 @@ Do **not** commit the MIMDRAM/gem5 tree itself, build directories, binaries, or 
 | `README.md` | this file | |
 | `.gitignore` | ignores `*.exe`, `out_*/`, `stats.txt`, logs | |
 | `docs/MIMDRAM-style_PUD_Evaluation_Project_Report.pdf` | full report with commands and outputs | all |
-| `report/main.typ`, `report/ref.bib`, `report/f1.png`, `f2.png`, `f3.png` | 5-page IEEE-style paper (Typst) | |
 | `microworkloads/rowop2.S` | assembly wrapper for the XOR row op (opcode 0x5f); `rowop.S` lacks it | all PUD programs |
 | `microworkloads/pud.h` | bit-plane arithmetic library on AND/OR/XOR/NOT; single-arena row allocator (includes the upstream repo's `mimdram.h`, which defines `ALIGNMENT`) | 3.1 to 3.5, 4, 5 |
 | `microworkloads/pud_test.c` | correctness tests at 16 and 32 bits; one PUD add vs one CPU add | 3.1 |
